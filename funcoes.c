@@ -88,6 +88,80 @@ void registrarAtividade(Aluno *aluno) {
 
 
 /* ----------------- VINICIUS | VERIFICAÇÃO DE SITUAÇÃO E CONSULTAR ALUNO ---------------------- */
+int calcularTotalHoras(Aluno *aluno) {
+    int total = 0;
+
+    for (int i = 0; i < aluno->qtdCertificados; i++) {
+        total += aluno->certificados[i].cargaHoraria;
+    }
+    return total;
+}
+
+
+int verificarSituacao(Aluno *aluno) {
+    if (calcularTotalHoras(aluno) >= HORAS_NECESSARIAS) {
+        return 1;
+    }
+    return 0;
+}
+
+
+void exibirSituacao(Aluno *aluno) {
+    int total = calcularTotalHoras(aluno);
+
+    printf("\nTotal acumulado: %dh\n", total);
+
+    if (verificarSituacao(aluno)) {
+        printf("Carga horaria de atividades complementares concluida.\n");
+    } else {
+        printf("Carga horaria nao concluida.\n");
+        printf("Total realizado: %dh | Horas restantes: %dh\n",
+               total, HORAS_NECESSARIAS - total);
+    }
+}
+
+
+void consultarAluno(Aluno alunos[], int qtdAlunos) {
+    int matricula;
+    int encontrado = 0;
+
+    printf("Digite a matricula do aluno: ");
+    if (scanf("%d", &matricula) != 1) {
+        while (getchar() != '\n');   
+        printf("Matricula invalida. Digite apenas numeros.\n");
+        return;
+    }
+
+    for (int i = 0; i < qtdAlunos; i++) {
+        if (alunos[i].matricula == matricula) {
+            printf("\n------ Aluno encontrado ------\n");
+            printf("Nome: %s\n", alunos[i].nome);
+            printf("Matricula: %d\n", alunos[i].matricula);
+            printf("Turma: %s\n", alunos[i].turma);
+            printf("Curso: %s\n", alunos[i].curso);
+
+            printf("\nCertificados (%d):\n", alunos[i].qtdCertificados);
+            if (alunos[i].qtdCertificados == 0) {
+                printf("  Nenhum certificado registrado.\n");
+            }
+            for (int j = 0; j < alunos[i].qtdCertificados; j++) {
+                printf("  %d) [%s] %s - %dh\n", j + 1,
+                       alunos[i].certificados[j].categoria,
+                       alunos[i].certificados[j].titulo,
+                       alunos[i].certificados[j].cargaHoraria);
+            }
+
+            exibirSituacao(&alunos[i]);
+
+            encontrado = 1;
+            break;
+        }
+    }
+
+    if (!encontrado) {
+        printf("Esta matricula nao consta na instituicao.\n");
+    }
+}
 
 /* --------------------------------------------------------------------------------------------- */
 
