@@ -1,7 +1,5 @@
 #include "funcoes.h"
 
-
-/* ----------------------- HYAN | CADASTRO DE ALUNOS E CERTIFICADOS ---------------------------- */
 void cadastrarAluno(Aluno *aluno) {
     printf("Nome: ");
     scanf(" %99[^\n]", aluno->nome);
@@ -15,36 +13,19 @@ void cadastrarAluno(Aluno *aluno) {
     aluno->qtdCertificados = 0;
     printf("Aluno cadastrado!\n");
 }
-void busca_aluno(struct Dados_aluno info_aluno[], int tamanho){
-    int escolha;
+void listarAtividades(Aluno alunos[], int qtdAlunos) {
+    int matriculaBusca;
     int encontrado = 0;
-    
+
     printf("Digite a matricula do aluno: ");
-    scanf("%d", &escolha);
- 
-    for (int cont=0; cont< tamanho; cont++){
-        if(escolha== info_aluno[cont].matricula){
-            printf("\n------Aluno encontrado-------\n");
-            printf("Nome: %s ", info_aluno[cont].nome);
-            printf("Matricula: %d ", info_aluno[cont].matricula);
-            printf("Codigo da turma: %d ", info_aluno[cont].cod_turma);
-            printf("Curso: %s ", info_aluno[cont].curso);
-            encontrado =1;
-            break;
-        }
+    if (scanf("%d", &matriculaBusca) != 1) {
+        while (getchar() != '\n');
+        printf("Matricula invalida. Digite apenas numeros.\n");
+        return;
     }
 
-    if (!encontrado){
-        printf("Esta matricula nao consta na instituicao");
-    }    
-}
-/* --------------------------------------------------------------------------------------------- */
-
-
-
-
-/* ----------------------- LOBO | LISTAR ATIVIDADES E TOTAL DE HORAS --------------------------- */
- if (alunos[i].matricula == matriculaBusca) {
+    for (int i = 0; i < qtdAlunos; i++) {
+        if (alunos[i].matricula == matriculaBusca) {
 
             printf("\n------ ATIVIDADES DO ALUNO ------\n");
             printf("Nome: %s\n", alunos[i].nome);
@@ -77,10 +58,6 @@ void busca_aluno(struct Dados_aluno info_aluno[], int tamanho){
         printf("Esta matricula nao consta na instituicao.\n");
     }
 }
-
-/* --------------------------------------------------------------------------------------------- */
-
-
 
 
 /* -------------- YURE | REGISTRAR ATIVIDADES E VALIDAÇÃO DA CARGA HORARIA --------------------- */
@@ -116,10 +93,7 @@ void registrarAtividade(Aluno *aluno) {
     aluno->qtdCertificados++;
     printf("Certificado registrado!\n");
 }
-/* --------------------------------------------------------------------------------------------- */
 
-
-/* ----------------- VINICIUS | VERIFICAÇÃO DE SITUAÇÃO E CONSULTAR ALUNO ---------------------- */
 int calcularTotalHoras(Aluno *aluno) {
     int total = 0;
 
@@ -131,7 +105,7 @@ int calcularTotalHoras(Aluno *aluno) {
 
 
 int verificarSituacao(Aluno *aluno) {
-    if (calcularTotalHoras(aluno) >= HORAS_NECESSARIAS) {
+    if (calcularTotalHoras(aluno) >= 100) {
         return 1;
     }
     return 0;
@@ -143,12 +117,13 @@ void exibirSituacao(Aluno *aluno) {
 
     printf("\nTotal acumulado: %dh\n", total);
 
+    /* Ajuste na acentuação */
     if (verificarSituacao(aluno)) {
-        printf("Carga horaria de atividades complementares concluida.\n");
+        printf("Carga horária de atividades complementares concluída.\n");
     } else {
-        printf("Carga horaria nao concluida.\n");
+        printf("Carga horária não concluída.\n");
         printf("Total realizado: %dh | Horas restantes: %dh\n",
-               total, HORAS_NECESSARIAS - total);
+               total, 100 - total);
     }
 }
 
@@ -191,44 +166,6 @@ void consultarAluno(Aluno alunos[], int qtdAlunos) {
     }
 
     if (!encontrado) {
-        printf("Esta matricula nao consta na instituicao.\n");
+        printf("Esta matricula não consta na instituicao.\n");
     }
 }
-
-/* --------------------------------------------------------------------------------------------- */
-
-
-
-
-/* ------------------------------------------- ARQUIVOS ---------------------------------------- */
-void salvarDados(Aluno alunos[], int qtdAlunos) {
-    FILE *arq;
-
-    arq = fopen("dados.bin", "wb");
-    if (arq == NULL) {
-        printf("Erro ao salvar o arquivo.\n");
-        return;
-    }
-
-    fwrite(&qtdAlunos, sizeof(int), 1, arq);
-    fwrite(alunos, sizeof(Aluno), qtdAlunos, arq);
-    fclose(arq);
-}
-
-/* Le o arquivo e devolve quantos alunos foram carregados */
-int carregarDados(Aluno alunos[]) {
-    FILE *arq;
-    int qtdAlunos = 0;
-
-    arq = fopen("dados.bin", "rb");
-    if (arq == NULL) {
-        return 0;   /* arquivo ainda nao existe: comeca vazio */
-    }
-
-    fread(&qtdAlunos, sizeof(int), 1, arq);
-    fread(alunos, sizeof(Aluno), qtdAlunos, arq);
-    fclose(arq);
-
-    return qtdAlunos;
-}
-/* --------------------------------------------------------------------------------------------- */
