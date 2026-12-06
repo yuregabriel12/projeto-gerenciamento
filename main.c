@@ -1,12 +1,11 @@
 #include <stdio.h>
-#include <string.h>
 #include "funcoes.h"
 #include "struct.h"
 
-int main () {
+int main(void) {
     Aluno alunos[50];
     int qtdAlunos = 0;
-    int opcao;
+    int opcao, pos;
 
     do {
         printf("\n=== ATIVIDADES COMPLEMENTARES ===\n");
@@ -17,10 +16,10 @@ int main () {
         printf("5 - Consultar situação do aluno\n");
         printf("0 - Sair\n");
         printf("Escolha: ");
-        scanf("%d", &opcao);
+        opcao = lerInteiro();
 
         switch (opcao) {
-            case 1:   /* cadastra na próxima posição livre do vetor (limite de 50) */
+            case 1:
                 if (qtdAlunos < 50) {
                     cadastrarAluno(&alunos[qtdAlunos]);
                     qtdAlunos++;
@@ -29,8 +28,26 @@ int main () {
                 }
                 break;
 
-            case 3:   /* consulta por matrícula, só entre os alunos já cadastrados */
-                busca_aluno(alunos, qtdAlunos);
+            case 2:
+                pos = buscarPosicao(alunos, qtdAlunos);
+                if (pos != -1) {
+                    registrarAtividade(&alunos[pos]);
+                }
+                break;
+
+            case 3:
+                consultarAluno(alunos, qtdAlunos);
+                break;
+
+            case 4:
+                listarAtividades(alunos, qtdAlunos);
+                break;
+
+            case 5:
+                pos = buscarPosicao(alunos, qtdAlunos);
+                if (pos != -1) {
+                    exibirSituacao(&alunos[pos]);
+                }
                 break;
 
             case 0:
@@ -44,4 +61,3 @@ int main () {
 
     return 0;
 }
-/* --------------------------------------------------------------------------------------------- */
