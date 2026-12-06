@@ -44,7 +44,39 @@ void busca_aluno(struct Dados_aluno info_aluno[], int tamanho){
 
 
 /* ----------------------- LOBO | LISTAR ATIVIDADES E TOTAL DE HORAS --------------------------- */
+ if (alunos[i].matricula == matriculaBusca) {
 
+            printf("\n------ ATIVIDADES DO ALUNO ------\n");
+            printf("Nome: %s\n", alunos[i].nome);
+            printf("Matricula: %d\n", alunos[i].matricula);
+
+            if (alunos[i].qtdCertificados == 0) {
+                printf("\nNenhuma atividade cadastrada.\n");
+            } else {
+
+                for (int j = 0; j < alunos[i].qtdCertificados; j++) {
+                    printf("\nAtividade %d\n", j + 1);
+                    printf("Categoria: %s\n",
+                           alunos[i].certificados[j].categoria);
+                    printf("Titulo: %s\n",
+                           alunos[i].certificados[j].titulo);
+                    printf("Carga horaria: %d horas\n",
+                           alunos[i].certificados[j].cargaHoraria);
+                }
+            }
+
+            printf("\nTotal de horas acumuladas: %d horas\n",
+                   calcularTotalHoras(&alunos[i]));
+
+            encontrado = 1;
+            break;
+        }
+    }
+
+    if (!encontrado) {
+        printf("Esta matricula nao consta na instituicao.\n");
+    }
+}
 
 /* --------------------------------------------------------------------------------------------- */
 
