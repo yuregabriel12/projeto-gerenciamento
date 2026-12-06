@@ -59,8 +59,6 @@ void listarAtividades(Aluno alunos[], int qtdAlunos) {
     }
 }
 
-
-/* -------------- YURE | REGISTRAR ATIVIDADES E VALIDAÇÃO DA CARGA HORARIA --------------------- */
 int validarCargaHoraria(int horas) {
     if (horas > 0) {
         return 1;
