@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include "funcoes.h"
-#include "struct.h"
+
 
 int main(void) {
     Aluno alunos[50];
