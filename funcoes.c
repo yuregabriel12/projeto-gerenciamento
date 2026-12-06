@@ -1,4 +1,6 @@
+#include <stdio.h>
 #include "funcoes.h"
+
 
 void cadastrarAluno(Aluno *aluno) {
     printf("Nome: ");
@@ -166,4 +168,28 @@ void consultarAluno(Aluno alunos[], int qtdAlunos) {
     if (!encontrado) {
         printf("Esta matricula não consta na instituicao.\n");
     }
+}
+int lerInteiro(void) {
+    int valor, lidos = scanf("%d", &valor);
+
+    if (lidos == EOF) return 0;
+    if (lidos != 1) {
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+        return -1;
+    }
+    return valor;
+}
+
+int buscarPosicao(Aluno alunos[], int qtdAlunos) {
+    printf("Digite a matricula do aluno: ");
+    int matricula = lerInteiro();
+
+    for (int i = 0; i < qtdAlunos; i++) {
+        if (alunos[i].matricula == matricula) {
+            return i;
+        }
+    }
+    printf("Esta matricula nao consta na instituicao.\n");
+    return -1;
 }
