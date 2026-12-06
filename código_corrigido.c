@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
+#include <string.h> // [ADICIONADO] Biblioteca padrão para manipulação de strings
 #include <locale.h>
 
 #define CARGA_MINIMA 100
@@ -37,6 +37,7 @@ int cadastrarAluno(Aluno *aluno, Aluno alunos[], int qtdAlunos);
 void listarAtividades(Aluno alunos[], int qtdAlunos);
 int validarCargaHoraria(int horas);
 void registrarAtividade(Aluno *aluno);
+// [CORRIGIDO] Adicionado 'const' nas funções que apenas leem dados (evita alterações acidentais)
 int calcularTotalHoras(const Aluno *aluno);
 int verificarSituacao(const Aluno *aluno);
 void exibirSituacao(const Aluno *aluno);
@@ -47,6 +48,7 @@ void escolherCategoria(char destino[]);
 void consultarTotal(Aluno alunos[], int qtdAlunos);
 int buscarPosicao(const Aluno alunos[], int qtdAlunos);
 
+// [CORRIGIDO] Parâmetro 'alunos' marcado como 'const'
 int matriculaExiste(const Aluno alunos[], int qtdAlunos, int matricula) {
     for (int i = 0; i < qtdAlunos; i++) {
         if (alunos[i].matricula == matricula) {
@@ -60,6 +62,7 @@ int cadastrarAluno(Aluno *aluno, Aluno alunos[], int qtdAlunos) {
     int matricula;
 
     printf("Nome: ");
+    // [CORRIGIDO] Verifica se scanf realmente leu 1 item (evita lixo de memória se falhar)
     if (scanf(" %99[^\n]", aluno->nome) != 1) {
         printf("Erro ao ler o nome.\n");
         return 0;
@@ -78,12 +81,14 @@ int cadastrarAluno(Aluno *aluno, Aluno alunos[], int qtdAlunos) {
     aluno->matricula = matricula;
 
     printf("Codigo da turma: ");
+    // [CORRIGIDO] Validação do retorno do scanf
     if (scanf(" %19[^\n]", aluno->turma) != 1) {
         printf("Erro ao ler a turma.\n");
         return 0;
     }
 
     printf("Curso: ");
+    // [CORRIGIDO] Validação do retorno do scanf
     if (scanf(" %49[^\n]", aluno->curso) != 1) {
         printf("Erro ao ler o curso.\n");
         return 0;
@@ -95,6 +100,8 @@ int cadastrarAluno(Aluno *aluno, Aluno alunos[], int qtdAlunos) {
 }
 
 void listarAtividades(Aluno alunos[], int qtdAlunos) {
+    // [CORRIGIDO] Substituída a leitura manual e o laço 'for' duplicado pela chamada a buscarPosicao()
+    // [REMOVIDO] Variáveis 'matriculaBusca', 'encontrado' e o bloco 'if (!encontrado)' (já tratados em buscarPosicao)
     int pos = buscarPosicao(alunos, qtdAlunos);
     if (pos == -1) {
         return;
@@ -120,6 +127,7 @@ void listarAtividades(Aluno alunos[], int qtdAlunos) {
 }
 
 int validarCargaHoraria(int horas) {
+    // [CORRIGIDO] Simplificado com operador ternário (removido o bloco if/else verboso)
     return horas > 0 ? 1 : 0;
 }
 
@@ -157,6 +165,7 @@ void registrarAtividade(Aluno *aluno) {
     escolherCategoria(aluno->certificados[pos].categoria);
 
     printf("Titulo: ");
+    // [CORRIGIDO] Adicionada checagem do retorno de scanf()
     if (scanf(" %99[^\n]", aluno->certificados[pos].titulo) != 1) {
         printf("Erro ao ler o titulo.\n");
         return;
@@ -174,6 +183,7 @@ void registrarAtividade(Aluno *aluno) {
     printf("Certificado registrado!\n");
 }
 
+// [CORRIGIDO] Parâmetro 'aluno' marcado como 'const'
 int calcularTotalHoras(const Aluno *aluno) {
     int total = 0;
 
@@ -183,15 +193,19 @@ int calcularTotalHoras(const Aluno *aluno) {
     return total;
 }
 
+// [CORRIGIDO] Parâmetro 'aluno' marcado como 'const' e retorno simplificado
 int verificarSituacao(const Aluno *aluno) {
     return calcularTotalHoras(aluno) >= CARGA_MINIMA ? 1 : 0;
 }
 
+// [CORRIGIDO] Parâmetro 'aluno' marcado como 'const'
 void exibirSituacao(const Aluno *aluno) {
     int total = calcularTotalHoras(aluno);
 
     printf("\nTotal acumulado: %dh\n", total);
 
+    // [CORRIGIDO] Usa diretamente a variável 'total' já calculada acima
+    // [REMOVIDO] Chamada redundante a verificarSituacao(aluno), que recalculava todas as horas novamente
     if (total >= CARGA_MINIMA) {
         printf("Carga horária de atividades complementares concluída.\n");
     } else {
@@ -202,6 +216,8 @@ void exibirSituacao(const Aluno *aluno) {
 }
 
 void consultarAluno(Aluno alunos[], int qtdAlunos) {
+    // [CORRIGIDO] Reutiliza buscarPosicao() em vez de repetir a leitura e busca linear
+    // [REMOVIDO] Variáveis 'matricula', 'encontrado' e o laço 'for' duplicado
     int pos = buscarPosicao(alunos, qtdAlunos);
     if (pos == -1) {
         return;
@@ -252,10 +268,12 @@ int lerInteiro(void) {
     return valor;
 }
 
+// [CORRIGIDO] Parâmetro 'alunos' marcado como 'const'
 int buscarPosicao(const Aluno alunos[], int qtdAlunos) {
     printf("Digite a matricula do aluno: ");
     int matricula = lerInteiro();
 
+    // [ADICIONADO] Validação imediata para impedir busca no vetor quando o usuário digita letras ou <= 0
     if (matricula <= 0) {
         printf("Matricula invalida. Digite apenas numeros maiores que 0.\n");
         return -1;
