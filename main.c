@@ -1,10 +1,10 @@
 #include <stdio.h>
 #include "funcoes.h"
 
-
+/* ======================= MAIN (Henrique) ======================= */
 int main(void) {
-    Aluno alunos[50];
-    int qtdAlunos = 0;
+    Aluno alunos[50];    // ate 50 alunos
+    int qtdAlunos = 0;   // quantos alunos ja foram cadastrados
     int opcao, pos;
 
     do {
@@ -16,12 +16,12 @@ int main(void) {
         printf("5 - Consultar situação do aluno\n");
         printf("0 - Sair\n");
         printf("Escolha: ");
-        opcao = lerInteiro();
+        scanf("%d", &opcao);
 
         switch (opcao) {
             case 1:
                 if (qtdAlunos < 50) {
-                    cadastrarAluno(&alunos[qtdAlunos]);
+                    cadastrarAluno(alunos, qtdAlunos);
                     qtdAlunos++;
                 } else {
                     printf("Limite de alunos atingido.\n");
@@ -55,9 +55,9 @@ int main(void) {
                 break;
 
             default:
-                printf("Opcao invalida.\n");
+                printf("Opção inválida.\n");
         }
-    } while (opcao != 0);
+    } while (opcao != 0);   // repete o menu ate digitar 0
 
     return 0;
 }
