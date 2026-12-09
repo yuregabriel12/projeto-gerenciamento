@@ -1,30 +1,23 @@
 #include <stdio.h>
 #include "funcoes.h"
 
-/* ======================= FUNCOES ======================= */
-
-/* ---------- Hyan: cadastro de aluno ---------- */
-/* Recebe o vetor de todos os alunos pra conseguir conferir se a matricula ja existe.
-   O aluno novo vai ser gravado na proxima posicao livre (qtdAlunos). */
 void cadastrarAluno(Aluno alunos[], int qtdAlunos) {
-    Aluno *aluno = &alunos[qtdAlunos];   // endereco da posicao onde o aluno novo vai ficar
-    int valida = 0;                      // 0 = matricula ainda nao aceita, 1 = pode seguir
+    Aluno *aluno = &alunos[qtdAlunos];   
+    int valida = 0;                      
 
     printf("Nome: ");
-    scanf(" %99[^\n]", aluno->nome);     // o espaco antes do % pula o Enter que sobrou
+    scanf(" %99[^\n]", aluno->nome);     
 
-    /* repete a pergunta ate a matricula ser valida e nao repetida */
     while (valida == 0) {
         printf("Matricula: ");
         scanf("%d", &aluno->matricula);
-        valida = 1;                      // comeca achando que ta tudo certo
+        valida = 1;                      
 
         if (aluno->matricula <= 0) {
             printf("Matricula invalida! Digite um numero maior que 0.\n");
             valida = 0;
         }
 
-        /* olha todos os alunos ja cadastrados pra ver se alguem tem essa matricula */
         for (int i = 0; i < qtdAlunos; i++) {
             if (alunos[i].matricula == aluno->matricula) {
                 printf("Ja existe um aluno com essa matricula!\n");
@@ -38,13 +31,10 @@ void cadastrarAluno(Aluno alunos[], int qtdAlunos) {
     printf("Curso: ");
     scanf(" %49[^\n]", aluno->curso);
 
-    aluno->qtdCertificados = 0;          // aluno novo ainda nao tem certificado
+    aluno->qtdCertificados = 0;          
     printf("Aluno cadastrado!\n");
 }
 
-/* ---------- Hyan: busca pela matricula ---------- */
-/* Pede a matricula e devolve a posicao do aluno no vetor.
-   Se nao achar, devolve -1. */
 int buscarPosicao(Aluno alunos[], int qtdAlunos) {
     int matricula;
 
@@ -61,12 +51,11 @@ int buscarPosicao(Aluno alunos[], int qtdAlunos) {
     return -1;
 }
 
-/* ---------- Lobo: soma das horas e listar atividades ---------- */
 int calcularTotalHoras(Aluno *aluno) {
     int total = 0;
 
     for (int i = 0; i < aluno->qtdCertificados; i++) {
-        total += aluno->certificados[i].cargaHoraria;   // soma as horas de cada certificado
+        total += aluno->certificados[i].cargaHoraria;   
     }
     return total;
 }
@@ -75,7 +64,7 @@ void listarAtividades(Aluno alunos[], int qtdAlunos) {
     int pos = buscarPosicao(alunos, qtdAlunos);
 
     if (pos == -1) {
-        return;   // aluno nao existe, a busca ja avisou
+        return;   
     }
 
     printf("\n------ ATIVIDADES DO ALUNO ------\n");
@@ -85,7 +74,7 @@ void listarAtividades(Aluno alunos[], int qtdAlunos) {
     if (alunos[pos].qtdCertificados == 0) {
         printf("\nNenhuma atividade cadastrada.\n");
     } else {
-        /* mostra um certificado por vez */
+
         for (int j = 0; j < alunos[pos].qtdCertificados; j++) {
             printf("\nAtividade %d\n", j + 1);   // j + 1 pra contar a partir do 1
             printf("Categoria: %s\n", alunos[pos].certificados[j].categoria);
@@ -97,8 +86,6 @@ void listarAtividades(Aluno alunos[], int qtdAlunos) {
     printf("\nTotal de horas acumuladas: %d horas\n", calcularTotalHoras(&alunos[pos]));
 }
 
-/* ---------- Yure: validar carga horaria e registrar atividade ---------- */
-/* Devolve 1 se a carga horaria e valida (maior que 0), senao devolve 0 */
 int validarCargaHoraria(int horas) {
     if (horas > 0) {
         return 1;
@@ -107,14 +94,22 @@ int validarCargaHoraria(int horas) {
 }
 
 void registrarAtividade(Aluno *aluno) {
-    int pos = aluno->qtdCertificados;   // proxima posicao livre do vetor
+    int pos = aluno->qtdCertificados;   
 
     if (pos >= 100) {
         printf("Limite de certificados atingido.\n");
         return;
     }
 
-    printf("Categoria: ");
+    printf("\n=== CATEGORIAS ===\n"
+       "- Eventos acadêmicos\n"
+       "- Cursos e oficinas\n"
+       "- Pesquisa e extensão\n"
+       "- Monitoria\n"
+       "- Publicações\n"
+       "- Experiência profissional\n"
+       "- Voluntariado\n"
+       "Escreva sua categoria: ");
     scanf(" %49[^\n]", aluno->certificados[pos].categoria);
 
     printf("Titulo: ");
@@ -123,18 +118,15 @@ void registrarAtividade(Aluno *aluno) {
     printf("Carga horaria: ");
     scanf("%d", &aluno->certificados[pos].cargaHoraria);
 
-    /* enquanto a carga horaria for invalida, pede de novo */
     while (validarCargaHoraria(aluno->certificados[pos].cargaHoraria) == 0) {
         printf("Invalido! Digite um valor maior que 0: ");
         scanf("%d", &aluno->certificados[pos].cargaHoraria);
     }
 
-    aluno->qtdCertificados++;   // so conta o certificado depois de tudo certo
+    aluno->qtdCertificados++;   
     printf("Certificado registrado!\n");
 }
 
-/* ---------- Vinicius: situacao e consulta do aluno ---------- */
-/* Devolve 1 se o aluno ja tem 100h ou mais, senao 0 */
 int verificarSituacao(Aluno *aluno) {
     if (calcularTotalHoras(aluno) >= 100) {
         return 1;
@@ -170,7 +162,7 @@ void consultarAluno(Aluno alunos[], int qtdAlunos) {
 
     printf("\nCertificados (%d):\n", alunos[pos].qtdCertificados);
     if (alunos[pos].qtdCertificados == 0) {
-        printf("  Nenhum certificado registrado.\n");
+        printf("Nenhum certificado registrado.\n");
     }
     for (int j = 0; j < alunos[pos].qtdCertificados; j++) {
         printf("  %d) [%s] %s - %dh\n", j + 1,
@@ -179,5 +171,5 @@ void consultarAluno(Aluno alunos[], int qtdAlunos) {
                alunos[pos].certificados[j].cargaHoraria);
     }
 
-    exibirSituacao(&alunos[pos]);   // mostra o total e se concluiu ou nao
+    exibirSituacao(&alunos[pos]);  
 }

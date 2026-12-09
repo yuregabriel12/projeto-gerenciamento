@@ -119,7 +119,15 @@ void registrarAtividade(Aluno *aluno) {
         return;
     }
 
-    printf("Categoria: ");
+    printf("\n=== CATEGORIAS ===\n"
+       "- Eventos acadêmicos\n"
+       "- Cursos e oficinas\n"
+       "- Pesquisa e extensão\n"
+       "- Monitoria\n"
+       "- Publicações\n"
+       "- Experiência profissional\n"
+       "- Voluntariado\n"
+       "Escreva sua categoria: ");
     scanf(" %49[^\n]", aluno->certificados[pos].categoria);
 
     printf("Titulo: ");
@@ -174,7 +182,7 @@ void consultarAluno(Aluno alunos[], int qtdAlunos) {
 
     printf("\nCertificados (%d):\n", alunos[pos].qtdCertificados);
     if (alunos[pos].qtdCertificados == 0) {
-        printf("  Nenhum certificado registrado.\n");
+        printf("Nenhum certificado registrado.\n");
     }
     for (int j = 0; j < alunos[pos].qtdCertificados; j++) {
         printf("  %d) [%s] %s - %dh\n", j + 1,

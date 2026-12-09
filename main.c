@@ -1,10 +1,9 @@
 #include <stdio.h>
 #include "funcoes.h"
 
-/* ======================= MAIN (Henrique) ======================= */
 int main(void) {
-    Aluno alunos[50];    // ate 50 alunos
-    int qtdAlunos = 0;   // quantos alunos ja foram cadastrados
+    Aluno alunos[50];    
+    int qtdAlunos = 0;  
     int opcao, pos;
 
     do {
@@ -57,7 +56,7 @@ int main(void) {
             default:
                 printf("Opção inválida.\n");
         }
-    } while (opcao != 0);   // repete o menu ate digitar 0
+    } while (opcao != 0);  
 
     return 0;
 }
